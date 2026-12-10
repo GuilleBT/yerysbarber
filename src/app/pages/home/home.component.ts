@@ -28,8 +28,9 @@ export class HomeComponent implements OnInit {
   private router = inject(Router);
   private analytics = inject(Analytics, { optional: true });
 
-  minDate: Date = new Date(); 
-  maxDate: Date = new Date(); 
+  minDate: Date = new Date();
+  maxDate: Date = new Date();
+  maxBookingDate: Date = new Date();
 
   selectedDate: Date | null = null;
   selectedSlot: string | null = null;
@@ -47,14 +48,10 @@ export class HomeComponent implements OnInit {
 
   async ngOnInit() {
     const hoy = new Date();
-    this.minDate = hoy; 
-
-    const diaSemana = hoy.getDay();
-    const diasParaDomingo = diaSemana === 0 ? 0 : 7 - diaSemana;
-
-    const limiteDate = new Date();
-    limiteDate.setDate(hoy.getDate() + diasParaDomingo + 7);
-    this.maxDate = limiteDate;
+    this.minDate = hoy;
+    // Permitimos navegar hasta el año siguiente (p. ej. ver enero 2027), pero solo se podrán seleccionar días hasta maxBookingDate
+    this.maxDate = new Date(hoy.getFullYear() + 1, 11, 31, 23, 59, 59, 999);
+    this.maxBookingDate = this.calculateMaxBookingDate(hoy);
 
     this.authService.user$.subscribe(user => {
       if (user && user.email === this.authService.ADMIN_EMAIL) {
@@ -72,6 +69,21 @@ export class HomeComponent implements OnInit {
 
     this.isCalendarReady = true;
     this.mostrarAvisoPrecio();
+  }
+
+  calculateMaxBookingDate(hoy: Date): Date {
+    // Durante diciembre se abre todo el mes hasta el 31, sin permitir elegir días de enero
+    if (hoy.getMonth() === 11) {
+      return new Date(hoy.getFullYear(), 11, 31, 23, 59, 59, 999);
+    }
+
+    const diaSemana = hoy.getDay();
+    const diasParaDomingo = diaSemana === 0 ? 0 : 7 - diaSemana;
+
+    const limiteDate = new Date(hoy);
+    limiteDate.setDate(hoy.getDate() + diasParaDomingo + 7);
+    limiteDate.setHours(23, 59, 59, 999);
+    return limiteDate;
   }
 
   mostrarAvisoPrecio() {
@@ -104,6 +116,8 @@ export class HomeComponent implements OnInit {
 
   myDateFilter = (d: Date | null): boolean => {
     if (!d) return false;
+    if (d > this.maxBookingDate) return false;
+
     const dateString = this.datePipe.transform(d, 'yyyy-MM-dd') || '';
     
     if (this.blockedDates.includes(dateString)) return false;

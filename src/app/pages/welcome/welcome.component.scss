@@ -209,6 +209,52 @@ $shadow-gold:        0 8px 20px rgba(197, 160, 89, 0.15);
       letter-spacing: 4.5px;
     }
   }
+
+  .december-price-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(28, 27, 24, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba($primary-gold, 0.55);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    opacity: 0;
+    animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.82s forwards;
+
+    .pill-cut-icon {
+      font-size: 13px;
+      width: 13px;
+      height: 13px;
+      color: $primary-gold-light;
+    }
+
+    .pill-label {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgba($white, 0.92);
+    }
+
+    .pill-sep {
+      width: 1px;
+      height: 11px;
+      background: rgba($primary-gold, 0.45);
+    }
+
+    .pill-price {
+      font-family: 'Roboto', sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: $primary-gold-light;
+    }
+  }
 }
 
 // ── Botones de Acción ────────────────────────────────────────────────────────

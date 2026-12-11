@@ -29,6 +29,7 @@ export class WelcomeComponent implements OnInit {
   totalReviews: number = 0;
   
   isAdmin = false;
+  isDecember = new Date().getMonth() === 11;
   currentUserId: string | null = null;
   currentUserName = '';
   

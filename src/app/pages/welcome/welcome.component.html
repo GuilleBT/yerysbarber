@@ -10,6 +10,14 @@
           <span class="line"></span>
         </div>
         <p>Tu estilo, a tu medida.</p>
+        @if (isDecember) {
+          <div class="december-price-pill" aria-label="Tarifa especial de diciembre: 9 euros por corte">
+            <mat-icon class="pill-cut-icon">content_cut</mat-icon>
+            <span class="pill-label">Tarifa diciembre</span>
+            <span class="pill-sep"></span>
+            <span class="pill-price">9 €</span>
+          </div>
+        }
       </div>
 
       <div class="actions">

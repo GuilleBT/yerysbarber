@@ -1,5 +1,20 @@
 <div class="calendar-container">
   
+  @if (isDecember) {
+    <div class="december-price-banner" role="note" aria-label="Tarifa especial de diciembre: 9 euros por corte">
+      <div class="banner-left">
+        <div class="banner-icon-wrap">
+          <mat-icon>content_cut</mat-icon>
+        </div>
+        <div class="banner-copy">
+          <span class="banner-title">Tarifa especial de diciembre</span>
+          <span class="banner-sub">Corte de pelo · del 1 al 31 dic</span>
+        </div>
+      </div>
+      <span class="banner-price">9 €</span>
+    </div>
+  }
+
   <mat-card class="calendar-card" [class.disabled-card]="isSaving">
     @if (isCalendarReady) {
       <mat-calendar 

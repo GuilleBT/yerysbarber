@@ -45,9 +45,11 @@ export class HomeComponent implements OnInit {
 
   isCalendarReady: boolean = false;
   isSaving: boolean = false;
+  isDecember: boolean = new Date().getMonth() === 11;
 
   async ngOnInit() {
     const hoy = new Date();
+    this.isDecember = hoy.getMonth() === 11;
     this.minDate = hoy;
     // Permitimos navegar hasta el año siguiente (p. ej. ver enero 2027), pero solo se podrán seleccionar días hasta maxBookingDate
     this.maxDate = new Date(hoy.getFullYear() + 1, 11, 31, 23, 59, 59, 999);
@@ -87,6 +89,8 @@ export class HomeComponent implements OnInit {
   }
 
   mostrarAvisoPrecio() {
+    if (this.isDecember) return;
+
     const avisoVisto = localStorage.getItem('avisoPrecio7Euros');
     
     if (!avisoVisto) {
